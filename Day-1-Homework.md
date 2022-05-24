@@ -86,7 +86,7 @@ fastqc -h
 ```
 ### Run fastqc
 
-Now that we've confirmed out fastqc is loaded, we will make a directory for our results.
+Now that we've confirmed out fastqc is loaded, we will make a directory for our results. Do not cd into this directory.
 
 ```
 mkdir results
@@ -94,14 +94,34 @@ mkdir results
 
 If you `ls` this directory, it should contain your sample and your results directory.
 
-Now let's run fastqc.
+Now let's run fastqc. You will have to change your sample name if you are using a different sample. For this, we are telling it to run fastqc on the sample (SRR6922194_1.fastq) using 6 cores, and outputting the .html and .zip files to the results folder.
 
 ```
 fastqc -t 6 -o results SRR6922194_1.fastq
 ```
+While this is running, you will be shown percentages demonstrating the completeness. When it is done, you can cd into your `results` directory and use `ls` to check.
 
-### Copy results over to the main folders
+Let's pull this to our desktop to check out the output report. Open a new terminal window that is not communicating with centaur, but your personal computer.
 
+```
+cd Desktop
+scp <yourusername>@centaur.ag.utk.edu:/pickett_shared/teaching/EPP531_May2022/analyses/<yourusername>-hw/1_fastqc_raw_data_hw1/results/SRR6922194_1_fastqc.html .
+```
+Now you should be able to click the .html file on your desktop to view.
 
+### Copy results to the main directory
 
+Copy the results (zip and html file) back to `/pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/fastqc`. Be sure you are on the terminal that has your centaur connection. From the `results` directory, use the following code:
 
+```
+cp * ../../../../raw_data/Solenopsis_invicta/fastqc/
+```
+We can check that folder to make sure it worked. If you run into any errors using `cp`, I always like to make sure to use the tab completion to double-check that I'm heading up the right way, since it can get kind of confusing deep down in the directory dive. :)
+
+```
+cd
+cd /pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/fastqc/
+ls
+```
+
+Is your file in there? 🥇 

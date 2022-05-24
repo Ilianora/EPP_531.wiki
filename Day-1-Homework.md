@@ -43,4 +43,41 @@ ln -s ../../../raw_data/Solenopsis_invicta/SRR6922194_1.fastq
 ```
 If you want, you can check that this worked using `ls`.
 
-### 
+### Perform the fastqc analysis.
+
+Load fastqc. You may get an error when using spack. It looks like:
+
+```
+==> Error: `spack load` requires spack's shell support.
+  
+  To set up shell support, run the command below for your shell.
+  
+  For bash/zsh/sh:
+    . /pickett_shared/spack/share/spack/setup-env.sh
+  
+  For csh/tcsh:
+    source /pickett_shared/spack/share/spack/setup-env.csh
+  
+  For fish:
+    source /pickett_shared/spack/share/spack/setup-env.fish
+  
+  Or, if you do not want to use shell support, run one of these instead:
+  
+      eval `spack load --sh  ` fastqc  # bash/zsh/sh
+      eval `spack load --csh ` fastqc  # csh/tcsh
+      eval `spack load --fish` fastqc  # fish
+```
+
+If you do, copy the correct command depending on which shell you're using and then repeat the `spack load fastqc`. For me, since I am using zsh...
+
+```
+. /pickett_shared/spack/share/spack/setup-env.sh
+spack load fastqc
+```
+If you're uncertain if fastqc loaded, you can use the help documentation to check.
+```
+fastqc -h
+```
+
+
+

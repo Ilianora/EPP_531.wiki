@@ -16,9 +16,23 @@ Within the analyses directory, we will make a new directory for our homework ass
 mkdir <yourusername>-hw
 cd <yourusername>-hw
 ```
+To make our homework more clear, we will make a folder within this with a specific title for organization.
+
+```
+mkdir 1_fastqc_raw_data_hw1
+cd 1_fastqc_raw_data_hw1
+```
+
 ### Copy your files over to your directory
 
-These files have already been added to `/pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta`. Using this path, we can copy over the files that belong to our analyses. The raw data will include several samples, so be sure to use the samples that you have been assigned for the analysis.
+These files have already been added to `/pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta`. Using this path, we can copy over the files that belong to our analyses. The raw data will include several samples, so be sure to use the samples that you have been assigned for the analysis. The sample that we will be analyzing will be: SRR6922194
+
+I checked within the folder to see how the data is set up. 
+```
+cd ../../raw_data/Solenopsis_invicta/
+```
+
+We will create a soft link within our folder to that analysis. 
 
 ```
 

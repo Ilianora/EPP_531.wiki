@@ -45,7 +45,12 @@ If you want, you can check that this worked using `ls`.
 
 ### Perform the fastqc analysis.
 
-Load fastqc. You may get an error when using spack. It looks like:
+Use spack to load fastqc. 
+
+```
+spack load fastqc
+```
+You may get an error when using spack. It looks like:
 
 ```
 ==> Error: `spack load` requires spack's shell support.

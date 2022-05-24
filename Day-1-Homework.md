@@ -32,8 +32,15 @@ I checked within the folder to see how the data is set up.
 cd ../../raw_data/Solenopsis_invicta/
 ```
 
-We will create a soft link within our folder to that analysis. 
-
+We should copy over the files that we want from the raw data folder. To do that, we should make sure that we are in our correct directory again.
 ```
-
+cd
+cd /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw/1_fastqc_raw_data
 ```
+Now, let's create the soft link to the original files.
+```
+ln -s ../../../raw_data/Solenopsis_invicta/SRR6922194_1.fastq
+```
+If you want, you can check that this worked using `ls`.
+
+### 

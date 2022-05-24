@@ -43,7 +43,7 @@ ln -s ../../../raw_data/Solenopsis_invicta/SRR6922194_1.fastq
 ```
 If you want, you can check that this worked using `ls`.
 
-### Perform the fastqc analysis.
+### Load fastqc
 
 Use spack to load fastqc. 
 
@@ -79,10 +79,29 @@ If you do, copy the correct command depending on which shell you're using and th
 . /pickett_shared/spack/share/spack/setup-env.sh
 spack load fastqc
 ```
-If you're uncertain if fastqc loaded, you can use the help documentation to check.
+If you're uncertain if fastqc loaded, you can use the help documentation to check. If the below code does not work, try `spack load fastqc@0.11.9%gcc@8.4.1`.
+
 ```
 fastqc -h
 ```
+### Run fastqc
+
+Now that we've confirmed out fastqc is loaded, we will make a directory for our results.
+
+```
+mkdir results
+```
+
+If you `ls` this directory, it should contain your sample and your results directory.
+
+Now let's run fastqc.
+
+```
+fastqc -t 6 -o results SRR6922194_1.fastq
+```
+
+### Copy results over to the main folders
+
 
 
 

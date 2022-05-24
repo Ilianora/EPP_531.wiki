@@ -10,14 +10,12 @@ We will first `ssh` into the centaur servers and cd into the correct directory. 
 ssh <yourusername>@centaur.ag.utk.edu
 cd /pickett_shared/teaching/EPP531_May2022/analyses
 ```
-
 Within the analyses directory, we will make a new directory for our homework assignments. 
 
 ```
 mkdir <yourusername>-hw
 cd <yourusername>-hw
 ```
-
 ### Copy your files over to your directory
 
 These files have already been added to `/pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta`. Using this path, we can copy over the files that belong to our analyses. The raw data will include several samples, so be sure to use the samples that you have been assigned for the analysis.

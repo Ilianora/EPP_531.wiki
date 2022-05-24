@@ -35,7 +35,7 @@ cd ../../raw_data/Solenopsis_invicta/
 We should copy over the files that we want from the raw data folder. To do that, we should make sure that we are in our correct directory again.
 ```
 cd
-cd /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw/1_fastqc_raw_data
+cd /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw/1_fastqc_raw_data_hw1
 ```
 Now, let's create the soft link to the original files.
 ```

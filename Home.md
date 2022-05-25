@@ -4,4 +4,4 @@ Welcome to the EPP_531 wiki!
 
 [[Day 1 Homework]]
 
-
+[[Day 2 Homework]]

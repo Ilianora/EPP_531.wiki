@@ -4,7 +4,7 @@ For this lab, we will be running fastqc on fire ant samples from Alejandra.
 
 ### Set up your homework folder
 
-We will first `ssh` into the centaur servers and cd into the correct directory. You can check to make sure you're in the right folders using `pwd` or `ls` to see the contents within the folders.
+We will first `ssh` into the centaur servers and `cd` into the correct directory. You can check to make sure you're in the right folders using `pwd` or `ls` to see the contents within the folders.
 
 ```
 ssh <yourusername>@centaur.ag.utk.edu

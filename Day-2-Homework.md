@@ -72,7 +72,7 @@ Let's investigate how many reads mapped to our file. Divide the number from the 
 spack load bc%gcc@8.4.1
 cat SRR6922194_1.fastq | wc -l
 ```
-Running cat on our file returned 4403916 for me. Our stats file shows me that 1079080 were mapped. Thus, our mapped read % is 24.5%.
+Running cat on our file returned 4,403,916 for me. We will have to divide by 4 to get our actual reads, which puts out 1,100,979. Our stats file shows me that 1,079,080 were mapped. Thus, our mapped read % is 98.01%.
 
 ### Add read groups
 

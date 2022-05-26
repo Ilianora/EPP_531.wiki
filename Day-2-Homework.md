@@ -28,14 +28,15 @@ ls
 ```
 ### Index the genome
 
-We need to index the genome before we can start. We need to load BWA before we begin. We will make a directory for our indexed genome. 
+We need to index the genome before we can start. We need to load BWA before we begin. We will make a directory for our indexed genome. Let's create a soft link to our indexed files.
 
 ```
 spack load bwa
 mkdir solenopsis_genome_index
 cd solenopsis_genome_index
+ln -s ../genome/UNIL_Sinv_3.0.fasta 
 ```
-We already have the indexed files, but in case you need to reference it in the future:
+We already have the indexed files prepared for us, but in case you need to reference it in the future:
 
 ```
 bwa index <genome.fasta>
@@ -47,14 +48,14 @@ BWA will generate a SAM file. We can simultaneously convert it to a sorted BAM f
 ```
 spack load samtools@1.9
 cd ..
-ln -s ../1_fastqc_raw_data_hw1/*fastq .
+ln -s ../1_fastqc_raw_data_hw1/*.fastq .
 ls
 ```
 We will now run BWA. Here, we will only have the forward read. 
 
 ```
 bwa mem -t 6 \
-solenopsis_genome_index/Theobroma_cacao_criollo_chr.v2.0.fna \
+genome \
 SRR6922194_1.fastq \
 | samtools view -bSh \
 | samtools sort  \

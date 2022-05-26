@@ -34,7 +34,7 @@ We need to index the genome before we can start. We need to load BWA before we b
 spack load bwa
 mkdir solenopsis_genome_index
 cd solenopsis_genome_index
-ln -s ../genome/UNIL_Sinv_3.0.fasta 
+ln -s ../genome/UNIL_Sinv_3.0.fasta* .
 ```
 We already have the indexed files prepared for us, but in case you need to reference it in the future:
 
@@ -55,7 +55,7 @@ We will now run BWA. Here, we will only have the forward read.
 
 ```
 bwa mem -t 6 \
-genome \
+solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
 SRR6922194_1.fastq \
 | samtools view -bSh \
 | samtools sort  \
@@ -67,9 +67,34 @@ We will now generate stats on our file.
 ```
 samtools flagstat SRR6922194_1_sorted.bam > SRR6922194_1_sorted.stats
 ```
-Let's investigate how many reads mapped to our file.
-
+Let's investigate how many reads mapped to our file. Divide the number from the `cat` output with the number provided by flagstat and that will be your % mapped reads. 
 ```
 spack load bc%gcc@8.4.1
-echo $(cat <trimmed_pair1.fastq> | wc -l)/2 | bc
+cat SRR6922194_1.fastq | wc -l
+```
+Running cat on our file returned 4403916 for me. Our stats file shows me that 1079080 were mapped. Thus, our mapped read % is 24.5%.
+
+### Add read groups
+
+```
+cd /pickett_shared/teaching/EPP531_May2022/analyses/lavyadav
+mkdir 5_add_read_groups
+
+Soft link the sorted BAM files -
+ln -s ../4_bwa/*bam .
+Run command on your sample file -
+
+head -n1 /pickett_shared/teaching/EPP531_May2022/analyses/lavyadav/3_qc_trimmed_seqs/SRR7774171-trimmed-pair1.fastq | cut -f 1 -d ' '
+
+# To load Java for Picard Tools
+spack load /3gzrtef
+
+java -jar /pickett_centaur/software/picard-2.27.1/picard.jar \
+                AddOrReplaceReadGroups \
+                I=SRR7774171_sorted.bam \
+                O=SRR7774171_read_groups.bam \
+                RGSM=SRR7774171 \
+                RGLB=SRR7774171 \
+                RGPL=illumina \
+                RGPU=@SRR7774171.1
 ```

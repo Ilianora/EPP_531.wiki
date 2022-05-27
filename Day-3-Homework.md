@@ -67,3 +67,29 @@ We are going to add in our reference genome via soft link.
 ```
 ln -s /pickett_shared/teaching/EPP531_May2022/reference_genome/Theobroma_cacao/Theobroma_cacao_criollo_chr.v2.0.fna
 ```
+As a note, after this step you would usually remove duplicates. However, the sequences we are working with are from reduced representation sequencing. Thus, using GATK's MarkDuplicates command will remove the majority of our data, which will defeat the purpose of this practice exercise. However, for note, I will include the code below. If you run this code, you will notice that you will have very few variants.
+```
+# Do not run this chunk for this tutorial
+/pickett_centaur/software/gatk-4.2.6.1/gatk MarkDuplicatesSpark \
+        -I SRR7774171_read_groups.bam \
+        -M SRR7774171_metrics_dup.txt \
+        -O SRR7774171_sorted_dup_reads.bam
+```
+
+### Alignment metrics using Picard
+
+```
+java -jar /pickett_centaur/software/picard-2.27.1/picard.jar CollectAlignmentSummaryMetrics \
+        R=Theobroma_cacao_criollo_chr.v2.0.fna \
+        INPUT=SRR7774171_sorted_dup_reads.bam \
+        OUTPUT=SRR7774171_alignment_metrics.txt
+```
+
+### Pre-prepare variant calling directory
+
+We're going to make a variant calling directory where we will organize our files.
+```
+mkdir 5_variant_calling
+cd 5_variant_calling
+```
+

@@ -80,8 +80,8 @@ Sometimes read groups are necessary to add for downstream analyses.
 
 ```
 cd /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw
-mkdir 3_read_groups
-cd 3_read_groups
+mkdir 3_read_groups_hw1
+cd 3_read_groups_hw1
 ```
 
 Soft link the sorted BAM files.

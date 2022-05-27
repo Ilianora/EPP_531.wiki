@@ -76,19 +76,32 @@ Running cat on our file returned 4,403,916 for me. We will have to divide by 4 t
 
 ### Add read groups
 
-```
-cd /pickett_shared/teaching/EPP531_May2022/analyses/lavyadav
-mkdir 5_add_read_groups
+Sometimes read groups are necessary to add for downstream analyses.
 
-Soft link the sorted BAM files -
-ln -s ../4_bwa/*bam .
+```
+cd /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw
+mkdir 3_read_groups
+cd 3_read_groups
+```
+
+Soft link the sorted BAM files.
+```
+ln -s ../2_bwa_hw1/*bam .
+```
+
 Run command on your sample file -
 
+```
 head -n1 /pickett_shared/teaching/EPP531_May2022/analyses/lavyadav/3_qc_trimmed_seqs/SRR7774171-trimmed-pair1.fastq | cut -f 1 -d ' '
+```
 
-# To load Java for Picard Tools
+Let's load java so that we can run Picard.
+
+```
 spack load /3gzrtef
-
+```
+Now, we can run Picard.
+```
 java -jar /pickett_centaur/software/picard-2.27.1/picard.jar \
                 AddOrReplaceReadGroups \
                 I=SRR7774171_sorted.bam \
@@ -98,3 +111,4 @@ java -jar /pickett_centaur/software/picard-2.27.1/picard.jar \
                 RGPL=illumina \
                 RGPU=@SRR7774171.1
 ```
+Now we've added read groups!

@@ -92,7 +92,7 @@ ln -s ../2_bwa_hw1/*bam .
 Run command on your sample file -
 
 ```
-head -n1 /pickett_shared/teaching/EPP531_May2022/analyses/lavyadav/3_qc_trimmed_seqs/SRR7774171-trimmed-pair1.fastq | cut -f 1 -d ' '
+head -n1 /pickett_shared/teaching/EPP531_May2022/analyses/<yourname>-hw/1_fastqc_raw_files_hw1/SRR6922194_1.fastq | cut -f 1 -d ' '
 ```
 
 Let's load java so that we can run Picard.

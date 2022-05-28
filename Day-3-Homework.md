@@ -101,3 +101,10 @@ samtools faidx UNIL_Sinv_3.0.fasta
 ### Variant calling
 
 Now we can go ahead and start working on variant calling.
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+        -R UNIL_Sinv_3.0.fasta\
+        -I SRR6922194_1.fastq \
+        -O SRR6922194_Variant_raw.vcf
+```

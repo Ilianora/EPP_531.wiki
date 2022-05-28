@@ -111,4 +111,4 @@ java -jar /pickett_centaur/software/picard-2.27.1/picard.jar \
                 RGPL=illumina \
                 RGPU=@6_2307_12408_39260_forward/1
 ```
-Now we've added read groups!
+Now we've made our read groups! 

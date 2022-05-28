@@ -7,3 +7,5 @@ Welcome to the EPP_531 wiki!
 [[Day 2 Homework]] - Running BWA
 
 [[Day 3 Homework]] - Running GATK
+
+[[Day 4 Homework]] - Identifying SNPs, Indels, etc.

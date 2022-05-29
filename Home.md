@@ -8,4 +8,6 @@ Welcome to the EPP_531 wiki!
 
 [[Day 3 Homework]] - Running GATK
 
-[[Day 4 Homework]] - Identifying SNPs, Indels, etc.
+[[Day 4 Homework]] - Identifying and filtering SNPs and Indels
+
+[[Day 5 Homework]] - Running SNPeff
